@@ -1,3 +1,23 @@
 spring:
-  application:
-    name: learning-management-system
+  datasource:
+    url: jdbc:postgresql://localhost:5432/learning_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format-sql: true
+    show-sql: true
+    open-in-view: false
+
+  liquibase:
+    changelog: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+
+server:
+  port: 8080
