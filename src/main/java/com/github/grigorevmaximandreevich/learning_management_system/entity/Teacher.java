@@ -7,6 +7,10 @@ import java.util.HashSet;
 import java.util.Set;
 
 
+@NamedEntityGraph(
+        name = "Teacher.courses",
+        attributeNodes = @NamedAttributeNode("courses")
+)
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor

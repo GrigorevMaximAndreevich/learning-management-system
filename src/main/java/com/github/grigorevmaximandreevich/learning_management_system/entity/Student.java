@@ -6,6 +6,10 @@ import lombok.*;
 import java.util.HashSet;
 import java.util.Set;
 
+@NamedEntityGraph(
+        name = "Student.groups",
+        attributeNodes = @NamedAttributeNode("groups")
+)
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor

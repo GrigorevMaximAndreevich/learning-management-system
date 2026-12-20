@@ -5,6 +5,14 @@ import lombok.*;
 
 import java.time.LocalDateTime;
 
+@NamedEntityGraph(
+        name = "Schedule.withDetails",
+        attributeNodes = {
+                @NamedAttributeNode("group"),
+                @NamedAttributeNode("teacher"),
+                @NamedAttributeNode("course")
+        }
+)
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor

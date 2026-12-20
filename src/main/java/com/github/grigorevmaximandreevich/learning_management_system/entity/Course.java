@@ -3,6 +3,10 @@ package com.github.grigorevmaximandreevich.learning_management_system.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+@NamedEntityGraph(
+        name = "Course.teacher",
+        attributeNodes = @NamedAttributeNode("teacher")
+)
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
