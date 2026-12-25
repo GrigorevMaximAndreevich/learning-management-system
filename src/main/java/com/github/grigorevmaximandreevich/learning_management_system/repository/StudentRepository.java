@@ -15,9 +15,9 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
 
     @EntityGraph(value = "Student.groups", type = EntityGraph.EntityGraphType.FETCH)
     @Query("SELECT s FROM Student s")
-    List<Student> findAllWithGroup();
+    List<Student> findAllWithGroups();
 
     @EntityGraph(value = "Student.groups", type = EntityGraph.EntityGraphType.FETCH)
     @Query("SELECT s FROM Student s WHERE s.id = :id")
-    Optional<Student> findByIdWithGroup(@Param("id") Long id);
+    Optional<Student> findByIdWithGroups(@Param("id") Long id);
 }

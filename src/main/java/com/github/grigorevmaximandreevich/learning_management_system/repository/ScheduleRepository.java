@@ -4,10 +4,8 @@ import com.github.grigorevmaximandreevich.learning_management_system.dto.filter.
 import com.github.grigorevmaximandreevich.learning_management_system.entity.Schedule;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
-import org.springframework.data.jpa.repository.Modifying;
-import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
@@ -18,11 +16,8 @@ import java.util.List;
 public interface ScheduleRepository extends JpaRepository<Schedule, Long>, JpaSpecificationExecutor<ScheduleFilter> {
 
 
-    @Query("SELECT s FROM Schedule s " +
-            "JOIN FETCH s.group " +
-            "JOIN FETCH s.teacher " +
-            "JOIN FETCH s.course")
-    List<Schedule> findAllWithDetails();
+    @EntityGraph(attributePaths = {"group", "teacher", "course"})
+    Page<Schedule> findAllByFilter(Specification<Schedule> spec, Pageable pageable);
 
     @Query("SELECT s FROM Schedule s " +
             "JOIN FETCH s.group " +
