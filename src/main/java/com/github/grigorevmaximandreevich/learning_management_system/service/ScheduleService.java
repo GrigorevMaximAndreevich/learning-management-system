@@ -146,6 +146,6 @@ public class ScheduleService {
     @Transactional
     public void deleteOldSchedules() {
         LocalDateTime oneYearAgo = LocalDateTime.now().minusYears(1);
-        int deleted = scheduleRepository.deleteOlderThan(oneYearAgo);
+        scheduleRepository.deleteOlderThan(oneYearAgo);
     }
 }
