@@ -65,6 +65,17 @@ public class StudentService {
     }
 
     @Transactional
+    public StudentDto updateStudent(Long id, StudentDto dto) {
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Не найден студент с id: " + id));
+
+        student.setFirstName(dto.getFirstName());
+        student.setLastName(dto.getLastName());
+
+        return studentMapper.toDto(student);
+    }
+
+    @Transactional
     public StudentDto addStudentToGroup(Long studentId, Long groupId) {
 
         Student student = studentRepository.findByIdWithGroups(studentId)
