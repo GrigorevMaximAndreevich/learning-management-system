@@ -38,6 +38,7 @@ public class Student {
     )
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
+    @Builder.Default
     private Set<Group> groups = new HashSet<>();
 
     public void addGroup(Group group) {

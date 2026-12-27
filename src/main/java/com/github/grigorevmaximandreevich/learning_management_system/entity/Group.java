@@ -30,6 +30,7 @@ public class Group {
     @ManyToMany(mappedBy = "groups", fetch = FetchType.LAZY)
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
+    @Builder.Default
     private Set<Student> students = new HashSet<>();
 
     public void addStudent(Student student) {

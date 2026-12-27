@@ -34,6 +34,7 @@ public class Teacher {
     @OneToMany(mappedBy = "teacher", orphanRemoval = true, cascade = CascadeType.ALL)
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
+    @Builder.Default
     private Set<Course> courses = new HashSet<>();
 
     public void addCourse(Course course) {

@@ -8,5 +8,4 @@ import org.mapstruct.Mapper;
 public interface TeacherMapper {
     TeacherDto toDto(Teacher entity);
     Teacher toEntity(TeacherDto dto);
-    void updateEntityFromDto(TeacherDto dto, Teacher entity);
 }

@@ -18,7 +18,7 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
     List<Course> findAllWithTeacher();
 
     @EntityGraph(value = "Course.teacher", type = EntityGraph.EntityGraphType.FETCH)
-    @Query("SELECT c FROM Course WHERE c.id = :id")
+    @Query("SELECT c FROM Course c WHERE c.id = :id")
     Optional<Course> findByIdWithTeacher(@Param("id") Long id);
 
     @EntityGraph(value = "Course.teacher", type = EntityGraph.EntityGraphType.FETCH)

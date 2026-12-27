@@ -11,7 +11,7 @@ CREATE TABLE courses (
     teacher_id BIGSERIAL NOT NULL,
     CONSTRAINT fk_courses_teacher
         FOREIGN KEY (teacher_id)
-            REFERENCES teacher(id) ON DELETE CASCADE
+            REFERENCES teachers(id) ON DELETE CASCADE
 );
 
 CREATE TABLE groups (

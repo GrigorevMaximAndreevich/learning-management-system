@@ -1,6 +1,5 @@
 package com.github.grigorevmaximandreevich.learning_management_system.repository;
 
-import com.github.grigorevmaximandreevich.learning_management_system.dto.filter.ScheduleFilter;
 import com.github.grigorevmaximandreevich.learning_management_system.entity.Schedule;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -13,11 +12,11 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Repository
-public interface ScheduleRepository extends JpaRepository<Schedule, Long>, JpaSpecificationExecutor<ScheduleFilter> {
+public interface ScheduleRepository extends JpaRepository<Schedule, Long>, JpaSpecificationExecutor<Schedule> {
 
-
+    @Override
     @EntityGraph(attributePaths = {"group", "teacher", "course"})
-    Page<Schedule> findAllByFilter(Specification<Schedule> spec, Pageable pageable);
+    Page<Schedule> findAll(Specification<Schedule> spec, Pageable pageable);
 
     @Query("SELECT s FROM Schedule s " +
             "JOIN FETCH s.group " +
@@ -52,5 +51,5 @@ public interface ScheduleRepository extends JpaRepository<Schedule, Long>, JpaSp
 
     @Modifying
     @Query("DELETE FROM Schedule s WHERE s.endDate < :cutoffDate")
-    int deleteOlderThan(@Param("cutoffDate") LocalDateTime cutoffDate);
+    void deleteOlderThan(@Param("cutoffDate") LocalDateTime cutoffDate);
 }

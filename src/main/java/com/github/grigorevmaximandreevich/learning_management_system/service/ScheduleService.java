@@ -46,7 +46,7 @@ public class ScheduleService {
     public Page<ScheduleDto> searchSchedules(ScheduleFilter filter, Pageable pageable) {
 
         Specification<Schedule> spec = ScheduleSpecifications.byFilter(filter);
-        Page<Schedule> schedules = scheduleRepository.findAllByFilter(spec, pageable);
+        Page<Schedule> schedules = scheduleRepository.findAll(spec, pageable);
 
         return schedules.map(scheduleMapper::toDto);
     }
