@@ -1,0 +1,55 @@
+package com.github.grigorevmaximandreevich.learning_management_system.repository;
+
+import com.github.grigorevmaximandreevich.learning_management_system.entity.Schedule;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.data.jpa.repository.*;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Repository
+public interface ScheduleRepository extends JpaRepository<Schedule, Long>, JpaSpecificationExecutor<Schedule> {
+
+    @Override
+    @EntityGraph(attributePaths = {"group", "teacher", "course"})
+    Page<Schedule> findAll(Specification<Schedule> spec, Pageable pageable);
+
+    @Query("SELECT s FROM Schedule s " +
+            "JOIN FETCH s.group " +
+            "JOIN FETCH s.teacher " +
+            "JOIN FETCH s.course " +
+            "WHERE s.group.id = :groupId")
+    Page<Schedule> findByGroupId(@Param("groupId") Long groupId, Pageable pageable);
+
+    @Query("SELECT s FROM Schedule s " +
+            "JOIN FETCH s.group " +
+            "JOIN FETCH s.teacher " +
+            "JOIN FETCH s.course " +
+            "WHERE s.teacher.id = :teacherId")
+    Page<Schedule> findByTeacherId(@Param("teacherId") Long teacherId, Pageable pageable);
+
+    @Query("SELECT s FROM Schedule s " +
+            "JOIN FETCH s.group " +
+            "JOIN FETCH s.teacher " +
+            "JOIN FETCH s.course " +
+            "WHERE s.course.id = :courseId")
+    List<Schedule> findByCourseId(@Param("courseId") Long courseId);
+
+    @Query("SELECT COUNT(s) > 0 FROM Schedule s " +
+            "WHERE s.group.id = :groupId " +
+            "AND s.startDate < :endDate " +
+            "AND s.endDate > :startDate")
+    boolean existsByGroupIdAndTimeOverlap(
+            @Param("groupId") Long groupId,
+            @Param("startDate") LocalDateTime startDate,
+            @Param("endDate") LocalDateTime endDate
+    );
+
+    @Modifying
+    @Query("DELETE FROM Schedule s WHERE s.endDate < :cutoffDate")
+    void deleteOlderThan(@Param("cutoffDate") LocalDateTime cutoffDate);
+}
